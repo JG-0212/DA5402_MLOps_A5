@@ -42,7 +42,7 @@ def stratified_sample(partition_no = 1, n_partitions = 3,n_each = 2000, random_s
     for l in range(10):
         folderpath = root+labelnames[l]
         files =os.listdir(folderpath)
-        indices = give_partitions(n_each, n_partitions, n=5000)[partition_no]
+        indices = give_partitions(n_each, n_partitions, n=6000)[partition_no]
         # indices = r.permutation(range(len(files)))[:n_each].tolist()
         for i in indices:
             shutil.copy(folderpath+'/'+files[i],'./sampled_data/'+labelnames[l])
@@ -51,4 +51,4 @@ def stratified_sample(partition_no = 1, n_partitions = 3,n_each = 2000, random_s
 
 
 if __name__ == '__main__':
-    stratified_sample(partition_no=0, n_partitions=3, n_each=2000)
+    stratified_sample(partition_no=2, n_partitions=3, n_each=2000)

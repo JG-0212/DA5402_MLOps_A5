@@ -1,6 +1,5 @@
 .a5_env/
 .vscode/
-sampled_data/
 cifar-10-python.tar.gz
 cifar-10-batches-py/
 train/
