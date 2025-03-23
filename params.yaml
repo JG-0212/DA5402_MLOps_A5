@@ -8,7 +8,7 @@ prepare:
   val_size: 0.2
   test_size: 0.2
 
-model_train_tune:
+tune:
   n_layers: [3,4,5]
   filters: [32,64,128]
   epochs: 10

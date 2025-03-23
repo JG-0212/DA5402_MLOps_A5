@@ -1,0 +1,53 @@
+stages:
+  setup:
+    cmd: python3 data_setup.py
+    deps:
+    - data_setup.py
+    outs:
+    - cifar_data.csv
+    params:
+    - base.random_seed
+    - setup.version
+  prepare:
+    cmd: python3 prepare.py
+    deps:
+    - cifar_data.csv
+    - prepare.py
+    outs:
+    - cifar_test_images.npy
+    - cifar_test_labels.npy
+    - cifar_train_images.npy
+    - cifar_train_labels.npy
+    - cifar_val_images.npy
+    - cifar_val_labels.npy
+    params:
+    - base.random_seed
+    - prepare.test_size
+    - prepare.val_size
+  tune:
+    cmd: python3 model_train_tune.py
+    deps:
+    - cifar_test_images.npy
+    - cifar_test_labels.npy
+    - cifar_train_images.npy
+    - cifar_train_labels.npy
+    - cifar_val_images.npy
+    - cifar_val_labels.npy
+    - model_train_tune.py
+    outs:
+    - best_model.h5
+    params:
+    - base.random_seed
+    - model.train_tune.epochs
+    - model_train_tune.batch_size
+    - model_train_tune.filters
+    - model_train_tune.n_layers
+  evaluate:
+    cmd: python3 evaluate.py
+    deps:
+    - best_model.h5
+    outs:
+    - confusion_matrix.png
+    metrics:
+    - classwise_accuracy.json:
+        cache: false

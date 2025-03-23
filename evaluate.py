@@ -28,7 +28,7 @@ def give_report(model, X_test, y_test):
     #calculate class-wise accuracy
     class_accuracies = {}
     for i in range(cm.shape[0]):
-        class_accuracies[i] = cm[i, i] / np.sum(cm[i, :])
+        class_accuracies[class_labels[i]] = cm[i, i] / np.sum(cm[i, :])
 
     #save class-wise accuracies to a JSON file
     with open('classwise_accuracy.json', 'w') as json_file:
@@ -42,7 +42,7 @@ def give_report(model, X_test, y_test):
     #generate and save confusion matrix plot
     plt.figure(figsize=(10, 7))
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
-                xticklabels=np.arange(10), yticklabels=np.arange(10))
+                xticklabels=class_labels, yticklabels=class_labels)
     plt.xlabel('Predicted')
     plt.ylabel('True')
     plt.title('Confusion Matrix')

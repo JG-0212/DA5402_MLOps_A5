@@ -4,3 +4,13 @@ cifar-10-python.tar.gz
 cifar-10-batches-py/
 train/
 /sampled_data
+/cifar_data.csv
+/cifar_train_images.npy
+/cifar_train_labels.npy
+/cifar_val_images.npy
+/cifar_val_labels.npy
+/cifar_test_images.npy
+/cifar_test_labels.npy
+/best_model.h5
+/confusion_matrix.png
+/classwise_accuracy.json
