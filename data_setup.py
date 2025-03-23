@@ -74,31 +74,31 @@ if __name__ == '__main__':
 
     #conditional clauses to handle individual/combination of versions
     if version_tag == 'v1':
-        get_data('v1.0')
+        get_data('v1.1')
         df = convert_to_df()
         df.to_csv('cifar_data.csv', index=False)
     elif version_tag == 'v2':
-        get_data('v2.0')
+        get_data('v2.1')
         df = convert_to_df()
         df.to_csv('cifar_data.csv', index=False)
     elif version_tag == 'v3':
-        get_data('v3.0')
+        get_data('v3.1')
         df = convert_to_df()
         df.to_csv('cifar_data.csv', index=False)
     elif version_tag == 'v1+v2':
-        get_data('v1.0')
+        get_data('v1.1')
         df = convert_to_df()
-        get_data('v2.0')
+        get_data('v2.1')
         df_next = convert_to_df()
         df = pd.concat([df, df_next], ignore_index=True)
         df.to_csv('cifar_data.csv', index=False)
     elif version_tag == 'v1+v2+v3':
-        get_data('v1.0')
+        get_data('v1.1')
         df = convert_to_df()
-        get_data('v2.0')
+        get_data('v2.1')
         df_next = convert_to_df()
         df = pd.concat([df, df_next], ignore_index=True)
-        get_data('v3.0')
+        get_data('v3.1')
         df_next = convert_to_df()
         df = pd.concat([df, df_next], ignore_index=True)
         df.to_csv('cifar_data.csv', index=False)
