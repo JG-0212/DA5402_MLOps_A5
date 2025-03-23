@@ -9,5 +9,7 @@ prepare:
   test_size: 0.2
 
 model_train_tune:
-  n_layers: [2]
-  filters: [32]
+  n_layers: [3,4,5]
+  filters: [32,64,128]
+  epochs: 10
+  batch_size: 64
