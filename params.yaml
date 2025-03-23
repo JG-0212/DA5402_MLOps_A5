@@ -1,15 +1,12 @@
 base:
-  random_seed: 42
-
-setup:
-  version: v1
-
+  random_seed: 40
+  
 prepare:
   val_size: 0.2
   test_size: 0.2
 
-tune:
-  n_layers: [3,4,5]
-  filters: [32,64,128]
-  epochs: 10
+model_train_tune:
+  n_layers: [2,3,4]
+  filters: [8,16,32]
+  epochs: 5
   batch_size: 64

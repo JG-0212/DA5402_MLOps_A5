@@ -36,8 +36,8 @@ def give_report(model, X_test, y_test):
         
     #logging to check performance
     print("Class-wise accuracy:")
-    for class_id, accuracy in class_accuracies.items():
-        print(f"Class {class_labels[class_id]}:{accuracy:.4f}")
+    for class_i, accuracy in class_accuracies.items():
+        print(f"Class {class_i}:{accuracy:.4f}")
 
     #generate and save confusion matrix plot
     plt.figure(figsize=(10, 7))

@@ -1,0 +1,123 @@
+schema: '2.0'
+stages:
+  setup:
+    cmd: python3 data_setup.py
+    deps:
+    - path: data_setup.py
+      hash: md5
+      md5: 8ba5ed5f913de2edae327a7bd5597ff3
+      size: 1364
+    params:
+      params.yaml:
+        base.random_seed: 40
+    outs:
+    - path: cifar_data.csv
+      hash: md5
+      md5: 7c6c385397d989d8c4206ef34d4a21ef
+      size: 219750696
+  prepare:
+    cmd: python3 prepare.py
+    deps:
+    - path: cifar_data.csv
+      hash: md5
+      md5: 7c6c385397d989d8c4206ef34d4a21ef
+      size: 219750696
+    - path: prepare.py
+      hash: md5
+      md5: 61b0cc4b5143d8fbbc2f4fc27e572bae
+      size: 2195
+    params:
+      params.yaml:
+        base.random_seed: 40
+        prepare.test_size: 0.2
+        prepare.val_size: 0.2
+    outs:
+    - path: cifar_test_images.npy
+      hash: md5
+      md5: 276d31d75eeb43606ca3f56781e41fb7
+      size: 49152128
+    - path: cifar_test_labels.npy
+      hash: md5
+      md5: ecb0ac5fe690891d16b13dc37aaa678e
+      size: 320128
+    - path: cifar_train_images.npy
+      hash: md5
+      md5: e29a02996d4b5f5851388bbf9c307d42
+      size: 147456128
+    - path: cifar_train_labels.npy
+      hash: md5
+      md5: e69a50d22bcd2237f4a83ee84ddf5c08
+      size: 960128
+    - path: cifar_val_images.npy
+      hash: md5
+      md5: 0a27c12f9b86a0c914dbb9e4a32a4681
+      size: 49152128
+    - path: cifar_val_labels.npy
+      hash: md5
+      md5: 16bb4debf8a6fd83da899b0df7d80a23
+      size: 320128
+  tune:
+    cmd: python3 model_train_tune.py
+    deps:
+    - path: cifar_test_images.npy
+      hash: md5
+      md5: 276d31d75eeb43606ca3f56781e41fb7
+      size: 49152128
+    - path: cifar_test_labels.npy
+      hash: md5
+      md5: ecb0ac5fe690891d16b13dc37aaa678e
+      size: 320128
+    - path: cifar_train_images.npy
+      hash: md5
+      md5: e29a02996d4b5f5851388bbf9c307d42
+      size: 147456128
+    - path: cifar_train_labels.npy
+      hash: md5
+      md5: e69a50d22bcd2237f4a83ee84ddf5c08
+      size: 960128
+    - path: cifar_val_images.npy
+      hash: md5
+      md5: 0a27c12f9b86a0c914dbb9e4a32a4681
+      size: 49152128
+    - path: cifar_val_labels.npy
+      hash: md5
+      md5: 16bb4debf8a6fd83da899b0df7d80a23
+      size: 320128
+    - path: model_train_tune.py
+      hash: md5
+      md5: 6ba11f146cdb7639b8cba2a4855838c1
+      size: 4098
+    params:
+      params.yaml:
+        base.random_seed: 40
+        model_train_tune.batch_size: 64
+        model_train_tune.epochs: 5
+        model_train_tune.filters:
+        - 8
+        - 16
+        - 32
+        model_train_tune.n_layers:
+        - 2
+        - 3
+        - 4
+    outs:
+    - path: best_model.h5
+      hash: md5
+      md5: 7dfed0410faa7d78d2f37a9085e01873
+      size: 3613224
+  evaluate:
+    cmd: python3 evaluate.py
+    deps:
+    - path: best_model.h5
+      hash: md5
+      md5: 7dfed0410faa7d78d2f37a9085e01873
+      size: 3613224
+    outs:
+    - path: classwise_accuracy.json
+      hash: md5
+      md5: 3e318678636a225b296ea92e2baf4a90
+      size: 203
+    - path: confusion_matrix.png
+      hash: md5
+      md5: 3be17df455823af53afd8534900b75cd
+      size: 61337

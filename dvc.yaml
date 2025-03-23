@@ -7,7 +7,6 @@ stages:
     - cifar_data.csv
     params:
     - base.random_seed
-    - setup.version
   prepare:
     cmd: python3 prepare.py
     deps:
@@ -38,7 +37,7 @@ stages:
     - best_model.h5
     params:
     - base.random_seed
-    - model.train_tune.epochs
+    - model_train_tune.epochs
     - model_train_tune.batch_size
     - model_train_tune.filters
     - model_train_tune.n_layers
