@@ -28,11 +28,14 @@
   - please refer dvc.yaml for the setup
 - Task 4:
     - The code is capable to handle any version/ combination of versions with any random_seed
-    - Here is a sample result for an experiment run on v1 with seed 40
+    - Here is a sample result for an experiment run on v1 with the following configuration
+    - seed 40, 5 epochs, n_layers = [2,3,4] , filters = [8,16,32]
     - The hyper-parameters correspond to the best model and the class labels report the accuracy
     - | Version    | n_layers    | filter_size   | airplane | automobile | bird | cat | deer | dog | frog | horse | ship | truck |
       |-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|
-      | v1 |  |  |
+      | v1 | 2 | 32 | 0.38 | 0.50 | 0.32 | 0.52 | 0.78 | 0.43 | 0.69 | 0.57 | 0.78 | 0.8 |
+    - The confusion matrix for the same is 
+    ![cm](confusion_matrix_1.png) 
 
   ## Remarks ##
   - Data versioning was attempted as visible in the commits, but since dvc is tracking outputs, whenever we checkout to a tag, dvc checkout raises error.
@@ -40,4 +43,5 @@
   output files when I create data, this should work.
   - Logging in every script is taken care of, by print statements.
   - The code is commented and follows PEP-8 guide to my best efforts.
+  - Due to interest of time, the hyper-parameter ranges are narrow and other results for task-4 couldn't be presented.
 
