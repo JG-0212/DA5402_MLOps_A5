@@ -1,0 +1,13 @@
+base:
+  random_seed: 42
+
+setup:
+  version: v1
+
+prepare:
+  val_size: 0.2
+  test_size: 0.2
+
+model_train_tune:
+  n_layers: [2]
+  filters: [32]
