@@ -23,7 +23,7 @@ def get_data(version_tag):
         print(e)
 
     try:
-        subprocess.run(["dvc", "checkout"], check=True)
+        subprocess.run(["dvc", "checkout","--force"], check=True)
     except Exception as e:
         print(e)
 
@@ -35,7 +35,7 @@ def back_to_main():
         print(e)
 
     try:
-        subprocess.run(["dvc", "checkout"], check=True)
+        subprocess.run(["dvc", "checkout","--force"], check=True)
     except Exception as e:
         print(e)
 
