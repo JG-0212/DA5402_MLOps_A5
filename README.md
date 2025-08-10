@@ -6,6 +6,7 @@
 - e.g: If I need v1+v2, I will run sampler.py with partition_no 0 and 1
   
 ## Directory structure ##
+- DA5402_MLOPS_A5.pdf : Problem statement rolled out
 - ./train/ : The directory contains all images of CIFAR-10 dataset. Should be created before running the code.
 - ./sampled_images/ : The directory which houses our partition (v1/v2/v3/v1+v2/v1+v2+v3). Should be created ahead.
 - loader.py : Utility mentioned in the previous section
